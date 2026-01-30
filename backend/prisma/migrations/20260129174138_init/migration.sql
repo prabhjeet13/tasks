@@ -1,0 +1,29 @@
+-- CreateTable
+CREATE TABLE `User` (
+    `Id` INTEGER NOT NULL AUTO_INCREMENT,
+    `Username` VARCHAR(191) NOT NULL,
+    `Email` VARCHAR(191) NOT NULL,
+    `Password` VARCHAR(191) NOT NULL,
+    `CreatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `UpdatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `RefreshToken` VARCHAR(191) NULL,
+
+    UNIQUE INDEX `User_Username_key`(`Username`),
+    UNIQUE INDEX `User_Email_key`(`Email`),
+    PRIMARY KEY (`Id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Tasks` (
+    `Id` INTEGER NOT NULL AUTO_INCREMENT,
+    `Title` VARCHAR(191) NOT NULL,
+    `Description` VARCHAR(191) NOT NULL,
+    `IsActive` INTEGER NOT NULL DEFAULT 1,
+    `IsDeleted` INTEGER NOT NULL DEFAULT 0,
+    `UserId` INTEGER NOT NULL,
+
+    PRIMARY KEY (`Id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `Tasks` ADD CONSTRAINT `Tasks_UserId_fkey` FOREIGN KEY (`UserId`) REFERENCES `User`(`Id`) ON DELETE CASCADE ON UPDATE CASCADE;

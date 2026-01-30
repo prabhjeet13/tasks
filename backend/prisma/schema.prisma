@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  Id Int @id @default(autoincrement())
+  Username String @unique
+  Email String @unique
+  Password String
+  CreatedAt DateTime @default(now())
+  UpdatedAt DateTime @default(now()) @updatedAt
+  RefreshToken String? @db.LongText
+  Tasks  Tasks[]   
+}
+
+model Tasks {
+  Id Int @id @default(autoincrement())
+  Title String
+  Description String @db.LongText
+  IsActive Int @default(1)
+  IsDeleted Int @default(0)
+  UserId Int 
+  user User @relation(fields: [UserId],references: [Id], onDelete: Cascade) 
+}
