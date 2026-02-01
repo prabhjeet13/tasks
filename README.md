@@ -34,7 +34,7 @@ MySql , Prisma , RDBMS
 # 2. editing of task
 <img width="1889" height="979" alt="image" src="https://github.com/user-attachments/assets/34165b6f-1391-4099-ad1f-1e06a1eced6a" />
 
-# 4. toggle os task
+# 4. toggle of task
 <img width="1864" height="966" alt="image" src="https://github.com/user-attachments/assets/f0dacb25-7ad5-4540-a8ba-a91a9774c3a3" />
 
 # 5. searching of task
