@@ -40,7 +40,7 @@ const Signup = () => {
                 return; 
             }
 
-            const response = await axios.post("http://localhost:4000/api/v1/auth/signup",formData);
+            const response = await axios.post("https://tasks-uebu.onrender.com/api/v1/auth/signup",formData);
 
             if(response.data.flag == 0)
             {
