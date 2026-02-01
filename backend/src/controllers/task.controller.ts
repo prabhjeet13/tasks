@@ -7,7 +7,7 @@ export const insert = async (req:Request,res:Response,next:NextFunction) => {
      const {UserId} = (req as any).user;
      const {Title,Description} = req.body;
      
-     await prisma.tasks.create({
+     const taskresponse = await prisma.tasks.create({
         data : {
             Title : Title,
             Description : Description,
@@ -17,7 +17,8 @@ export const insert = async (req:Request,res:Response,next:NextFunction) => {
 
       return res.status(202).json({
         flag : 1,
-        flag_message: 'tasks created'
+        flag_message: 'tasks created',
+        taskdata : taskresponse
       });
     }catch(error)
     {
@@ -34,7 +35,7 @@ export const edit = async (req:Request,res:Response,next:NextFunction) => {
      const {Title,Description} = req.body;
      const id = Number(req.params.id);     
      
-     await prisma.tasks.update({
+     const taskresponse = await prisma.tasks.update({
         where : { Id: id },
         data : {
             Title : Title,
@@ -44,7 +45,8 @@ export const edit = async (req:Request,res:Response,next:NextFunction) => {
 
       return res.status(202).json({
         flag : 1,
-        flag_message: 'tasks updated'
+        flag_message: 'tasks updated',
+        taskdata : taskresponse
       });
     }catch(error)
     {
@@ -61,7 +63,7 @@ export const toggle = async (req:Request,res:Response,next:NextFunction) => {
      const id = Number(req.params.id);     
      const {IsActive} = req.body;
     
-     await prisma.tasks.update({
+    const TaskRes =   await prisma.tasks.update({
         where : { Id: id },
         data : {
             IsActive : IsActive
@@ -71,7 +73,8 @@ export const toggle = async (req:Request,res:Response,next:NextFunction) => {
 
       return res.status(202).json({
         flag : 1,
-        flag_message: 'tasks toggled'
+        flag_message: 'tasks toggled',
+        taskData : TaskRes
       });
     }catch(error)
     {
@@ -122,19 +125,28 @@ export const get = async (req:Request,res:Response,next:NextFunction) => {
      }
 
      if(Title) (payload as any).Title = Title;
-     if(status) (payload as any).IsActive = Number(status);
+     if(status) 
+     {
+            if(status === "Active")
+            {
+                (payload as any).IsActive = 1;
 
+            }else if(status === "In-Active")
+            {
+                (payload as any).IsActive = 0;
+            }
+     }
      const skipRows = Number(Number(PageNo-1) * Number(Offset))
 
      const taskCount = await prisma.tasks.count({where : payload});
 
-     const users = (await prisma.tasks.findMany({where:payload,skip:skipRows,take:Offset,orderBy : {Id : "desc"}}));
+     const tasks = (await prisma.tasks.findMany({where:payload,skip:skipRows,take:Offset,orderBy : {Id : "desc"}}));
      
         
       return res.status(202).json({
         flag : 1,
         flag_message: 'tasks fetched',
-        data : users,
+        taskdata : tasks,
         count: taskCount
       });
     }catch(error)

@@ -90,13 +90,14 @@ export const Signin = async (req:Request,res:Response,next:NextFunction) => {
           })
 
           await prisma.user.update({where : {Id: existUser.Id},data : {RefreshToken : Reftoken}});
-
-
+         
+          (existUser as any).Password = undefined;
           return res.status(202).json({
             flag : 1,
             flag_message : "login successfully",
-            acctoken : accesstoken,
-            reftoken : Reftoken
+            access_token : accesstoken,
+            refresh_token : Reftoken,
+            userdata : existUser
           })  
        } else {
            return res.status(409).json({  flag : 0,
@@ -145,7 +146,7 @@ export const RefreshToken = async (req:Request,res:Response,next:NextFunction) =
           return res.status(202).json({
             flag : 1,
             flag_message : "token fetchd successfully",
-            acctoken : accesstoken 
+            access_token : accesstoken 
          })   
     }catch(error)
     {
