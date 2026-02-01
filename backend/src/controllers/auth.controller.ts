@@ -45,7 +45,7 @@ export const Signup = async (req:Request,res:Response,next:NextFunction) => {
     }catch(error) {
         return res.status(500).json({
             flag : 0,
-            flag_message : "something went wrong"
+            flag_message : (error as any).message || "something went wrong"
         })
     }
 }
