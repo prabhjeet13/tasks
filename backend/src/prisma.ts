@@ -9,7 +9,7 @@ const adapter = new PrismaMariaDb({
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT),
   ssl : {
-    ca : String(process.env.CA),
+  ca : process.env.CA,
     rejectUnauthorized: true,
   }
 });
