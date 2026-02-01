@@ -48,20 +48,20 @@ const Dashboard = () => {
       originalRequest._retry = true;
       try {
         const refresh_token = localStorage.getItem("refresh_token")?.replace(/"/g, '');
-        const response = await axios.get("http://localhost:4000/api/v1/auth/reftoken", {
+        const response = await axios.get("https://tasks-uebu.onrender.com/api/v1/auth/reftoken", {
           headers: { Authorization: `Bearer ${refresh_token}` }
         });
         
         const new_access_token = response.data.access_token;
         localStorage.setItem("access_token", JSON.stringify(new_access_token));
-        dispatch(setToken(new_access_token)); // Redux update
+        dispatch(setToken(new_access_token)); 
 
         originalRequest.headers.Authorization = `Bearer ${new_access_token}`;
-        return api(originalRequest); // Retry original call
+        return api(originalRequest); 
       } catch (err) {
         localStorage.clear();
         dispatch(logout());
-        window.location.href = "/"; // Force Logout
+        window.location.href = "/"; 
         return Promise.reject(err);
       }
     }
