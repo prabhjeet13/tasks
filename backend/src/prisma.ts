@@ -8,6 +8,10 @@ const adapter = new PrismaMariaDb({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT),
+  ssl : {
+    ca : String(process.env.CA),
+    rejectUnauthorized: true,
+  }
 });
 
 const prisma = new PrismaClient({ adapter });

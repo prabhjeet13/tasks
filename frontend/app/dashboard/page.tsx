@@ -126,7 +126,7 @@ const Dashboard = () => {
             const toastId = toast.loading("wait for task deletion");
              try {
                 const response = await api.delete(`/tasks/delete/${task.Id}`);
-                // task-updated
+                // task-delete
                 await fetchTasks();
                 toast.success("tasks-delete");
                 toast.dismiss(toastId)
@@ -207,7 +207,7 @@ const Dashboard = () => {
            className='text-white absolute right-20 top-1 bg-red-500 p-1 rounded-md cursor-pointer transition-all duration-200 hover:scale-90'>LOG - OUT</div>
 
            {!IsSave &&  IsEdit && (
-                    <form onSubmit={handleSubmit(handleSubmitform)} className='bg-white rounded-md flex gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>
+                    <form onSubmit={handleSubmit(handleSubmitform)} className='bg-white rounded-md  md:flex-row flex flex-col gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>
                         <div>
                             <input 
                             {...register("TaskTitle", { required: "Title is required" })} required
@@ -218,12 +218,14 @@ const Dashboard = () => {
                              {...register("TaskDescription", { required: "Description is required" })} required
                             type = 'text' className='hover:border-1 hover:border-green-300 rounded-md bg-slate-100 p-2 m-2' placeholder='Description'/>
                         </div>
+                        <div className='flex gap-2 items-center'>
                         <button type="submit" className='bg-blue-400 p-2 m-2 cursor-pointer rounded-md text-white transition-all duration-200 hover:scale-90'> Update - Task</button>
                         <p onClick={() => {setIsSave(true);  setValue("TaskTitle",""); setValue("TaskDescription",""); setIsEdit(false);}} className='p-2 m-2 rounded-md cursor-pointer bg-green-500 text-white transition-all duration-200 hover:scale-90'> cancel </p>
+                        </div>
                    </form>
            )}      
            {IsSave && (
-                    <form onSubmit={handleSubmit(handleSubmitform)} className='bg-white rounded-md flex gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>
+                    <form onSubmit={handleSubmit(handleSubmitform)} className='bg-white rounded-md md:flex-row flex flex-col gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>
                         <div>
                             <input {...register("TaskTitle", { required: "Title is required" })} required type = 'text' className='hover:border-1 bg-slate-100 hover:border-blue-300 rounded-md p-2 m-2' placeholder='Title'/>
                         </div>
@@ -232,12 +234,14 @@ const Dashboard = () => {
                             {...register("TaskDescription", { required: "Description is required" })} required
                             type = 'text' className='hover:border-1 hover:border-blue-300 rounded-md bg-slate-100 p-2 m-2' placeholder='Description'/>
                         </div>
+                        <div className='flex gap-2 items-center'>
                         <button type="submit" className='bg-blue-400 p-2 m-2 cursor-pointer rounded-md text-white transition-all duration-200 hover:scale-90'> Save - Task</button>
                         <p onClick={() => setIsSave(false)} className='p-2 m-2 rounded-md cursor-pointer bg-green-500 text-white transition-all duration-200 hover:scale-90'> search mode</p>
+                        </div>  
                    </form>
            )}
            {!IsSave && !IsEdit && (
-                <div className='bg-white rounded-md flex gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>   
+                <div className='bg-white rounded-md md:flex-row flex flex-col gap-2 p-2 mt-12 w-[90%] mx-auto items-center justify-center'>   
                 <div>
                     <input onChange={(e) => setTitle(e.target.value)}  value={Title} name='Title'  type = 'text' className='hover:border-1 bg-slate-100 hover:border-blue-300 rounded-md p-2 m-2' placeholder='Title'/>
                 </div>
@@ -249,8 +253,10 @@ const Dashboard = () => {
                           <option value={undefined}>Both</option>
                     </select>
                 </div>
+                <div className='flex gap-2 items-center'>
                 <div onClick={fetchTasks} className='bg-blue-400 p-2 m-2 cursor-pointer rounded-md text-white '> Search</div> 
                 <p onClick={() => { setIsSave(true);} } className='p-2 m-2 rounded-md cursor-pointer bg-green-500 text-white transition-all duration-200 hover:scale-90'> back </p>
+                </div>
                 </div>
             )}
             {/* grid */}
