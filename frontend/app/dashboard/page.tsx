@@ -28,7 +28,7 @@ interface Task {
 const Dashboard = () => {
 
     const api = axios.create({
-      baseURL: "http://localhost:4000/api/v1",
+      baseURL: "https://tasks-uebu.onrender.com/api/v1",
     });
 
 
